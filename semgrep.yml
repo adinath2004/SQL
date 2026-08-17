@@ -1,0 +1,10 @@
+rules:
+  - id: training-sql-injection-bypass
+    languages:
+      - javascript
+    severity: WARNING
+    message: "Simulated SQL injection authentication bypass detected."
+    patterns:
+      - pattern-either:
+          - pattern: $USER.includes("' OR '1'='1")
+          - pattern: $PASS.includes("' OR '1'='1")
