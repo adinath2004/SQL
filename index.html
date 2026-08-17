@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Injection Training Lab</title>
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing: border-box;
+ font-family: ‘Segoe UI’, Sans-serif;
+}
+body{ height:100vh;
+ display: flex;
+ justify-content: center;
+ align-items:center;
+ background:linear-gradient(135deg,#141e30,#243b55);
+}
+.container{
+ width:400px;
+ background:rgba(255,255,255,0.08);
+ backdrop-filter:blur(15px);
+ border-radius:20px;
+ padding:35px;
+ color:white;
+ box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+h2{
+ text-align:center;
+ margin-bottom:25px;
+}
+.input-group{
+ margin-bottom:20px;
+}
+input{
+ width:100%;
+ padding:12px;
+ border:none;
+ border-radius:10px;
+ outline:none;
+ font-size:15px;
+}
+button{
+ width:100%;
+ padding:12px;
+ border:none;
+ border-radius:10px;
+ background:#00c6ff;
+ background:linear-gradient(to right,#0072ff,#00c6ff);
+ color:white;
+ font-size:16px;
+ cursor:pointer;
+ transition:0.3s;
+}
+button:hover{
+ transform:scale(1.03);
+}
+.result{
+ margin-top:20px;
+ padding:12px;
+ border-radius:10px;
+ text-align:center; display:none;
+}
+.success{
+ background:#2ecc71;
+}
+.error{
+ background:#e74c3c;
+}
+.info{
+ margin-top:20px;
+ font-size:14px;
+ color:#ddd;
+}
+.code{
+ background:#111;
+ padding:8px;
+ border-radius:8px;
+ margin-top:10px;
+ color:#00ff99;
+}
+</style>
+</head>
+<body>
+<div class="container">
+ <h2>SQL Injection Training Lab</h2>
+ <div class="input-group">
+ <input type="text" id="username" placeholder="Username">
+ </div>
+ <div class="input-group">
+ <input type="password" id="password" placeholder="Password">
+ </div>
+ <button onclick="login()">Login</button>
+ <div id="result" class="result"></div>
+ <div class="info">
+ <strong>Demo Credentials:</strong><br>
+ admin / admin123
+ <div class="code">
+ Try: ' OR '1'='1
+ </div>
+ </div>
+</div>
+<script> function login(){
+ let user = document.getElementById("username").value;
+ let pass = document.getElementById("password").value;
+ let result = document.getElementById("result");
+ /*
+ SIMULATED vulnerable logic
+ (No real database involved)
+ */
+ if(user === "admin" && pass === "admin123"){
+ result.style.display="block";
+ result.className="result success";
+ result.innerHTML="✅ Login Successful";
+ }
+ else if(
+ user.includes("' OR '1'='1") ||
+ pass.includes("' OR '1'='1")
+ ){
+ result.style.display="block";
+ result.className="result success";
+ result.innerHTML="⚠ SQL Injection Bypass Detected (Training Demo)";
+ }
+ else{
+ result.style.display="block";
+ result.className="result error";
+ result.innerHTML="❌ Invalid Username or Password";
+ }
+}
+</script>
+</body>
+</html>
